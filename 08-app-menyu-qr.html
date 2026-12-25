@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منيو QR للمطاعم والكافيهات — منيو إلكتروني وطلب واتساب | NEXORA Egypt</title>
+<meta name="description" content="منيو QR للمطاعم والكافيهات: صاحب المطعم يعدّل الأصناف والأسعار بنفسه، والعميل يفتح بالكود ويطلب على واتساب.">
+<meta name="theme-color" content="#FBF7F0">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF7F0;--cream2:#F4EDE1;--ink:#0B0B0F;--soft:#43434D;--muted:#6C6C77;--accent:#FF7A18;--accent2:#FFA24D;--card:#fff;--line:rgba(11,11,15,.10);--line2:rgba(11,11,15,.18);--r:18px;--ok:#1D9A5B;--okbg:rgba(29,154,91,.10)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:0 16px}
+.latin{font-family:"Space Grotesk","IBM Plex Sans Arabic",sans-serif;letter-spacing:.12em;direction:ltr;unicode-bidi:isolate}
+.top{position:sticky;top:0;z-index:40;background:rgba(251,247,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,122,24,.15)}
+.brand small{color:var(--muted);font-weight:500;font-size:12.5px}
+.wa-btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#170A02;font-weight:700;font-size:14px;padding:9px 15px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.wa-btn svg{width:17px;height:17px}
+.hero{padding:22px 0 6px}
+.hero h1{font-size:clamp(23px,6vw,34px);line-height:1.28;margin:0 0 8px;font-weight:700;letter-spacing:-.3px}
+.hero p{margin:0;color:var(--soft);font-size:15.5px;max-width:60ch}
+.hero .hl{color:var(--accent)}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--cream2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 4px;font-size:13.5px;color:var(--soft)}
+.banner svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--accent)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 10px}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.search input{border:0;outline:0;font:inherit;font-size:15px;width:100%;background:transparent;color:var(--ink)}
+.search svg{width:18px;height:18px;color:var(--muted);flex:none}
+select,.inp,textarea{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;outline:0;width:100%}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-inline-end:34px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line2);background:#fff;color:var(--soft);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.grid{display:grid;gap:12px;grid-template-columns:1fr;margin:6px 0 22px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card h3{margin:0 0 2px;font-size:16.5px}
+.card .meta{color:var(--muted);font-size:13.5px;margin:0}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#fff;color:var(--ink);border-radius:10px;padding:8px 13px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.sbtn.green{background:var(--okbg);border-color:rgba(29,154,91,.35);color:#12703f}
+.sbtn svg{width:16px;height:16px}
+.sbtn.solid{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tag{display:inline-block;background:var(--cream2);border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:2px 10px;font-size:12.5px}
+.price{font-weight:700;font-size:17px}
+.price small{font-weight:400;color:var(--muted);font-size:12.5px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14.5px}
+.sheet-bg{position:fixed;inset:0;background:rgba(11,11,15,.45);display:none;z-index:60;align-items:flex-end;justify-content:center}
+.sheet-bg.on{display:flex}
+.sheet{background:var(--cream);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+@media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{margin:0 0 12px;font-size:19px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:13.5px;color:var(--soft);margin-bottom:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:#B3261E;font-size:13px;margin:6px 0 0;display:none}
+.sheet .acts{display:flex;gap:10px;margin-top:14px}
+.sheet .acts .wa-btn{flex:1;justify-content:center;padding:12px}
+.sheet .acts .sbtn{flex:none}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color:var(--muted);margin-top:10px}
+footer .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+footer a:hover{color:var(--accent)}
+.fab{position:fixed;inset-inline-start:14px;inset-block-end:14px;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.8);z-index:55}
+.fab svg{width:26px;height:26px}
+@media(min-width:700px){.fab{display:none}}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--ink);font-size:15px}
+
+.cartbar{position:fixed;inset-inline:12px;inset-block-end:12px;z-index:50;background:var(--ink);color:var(--cream);border-radius:16px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px -18px rgba(11,11,15,.7)}
+.cartbar.on{display:flex}
+.cartbar b{font-size:15px}
+.fab{display:none}
+.cartbar .go{background:var(--accent);color:#170A02;font-weight:700;border:0;border-radius:10px;padding:9px 16px;font-family:inherit;font-size:14.5px;cursor:pointer}
+.item{display:flex;gap:12px;align-items:flex-start}
+.thumb{width:64px;height:64px;border-radius:12px;background:var(--cream2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:#B4570B;font-size:20px;flex:none;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item .body{flex:1;min-width:0}
+.item h3{margin:0 0 2px;font-size:16px}
+.item p{margin:0;color:var(--muted);font-size:13px}
+.item .pr{font-weight:700;font-size:15px;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:10px;padding:4px 8px}
+.qty button{border:0;background:transparent;font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;line-height:1}
+.ownerbar{display:none;gap:8px;flex-wrap:wrap;margin:10px 0}
+body.edit .ownerbar{display:flex}
+.edit-only{display:none}
+body.edit .edit-only{display:inline-flex}
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:18px 0}
+.qrbox img{width:120px;height:120px;border-radius:10px;background:var(--cream2)}
+.cartline{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+</style></head><body>
+
+<div class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="dot"></span><span class="latin">NEXORA</span><small id="topname">منيو QR</small></a>
+  <button class="wa-btn" onclick="toggleEdit()" id="editbtn">وضع صاحب المطعم</button>
+</div></div>
+<div class="wrap">
+  <div class="hero">
+    <h1 id="shopname">مطعم النموذج</h1>
+    <p id="shopnote">منيو تجريبي</p>
+  </div>
+  <div class="banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span id="banner">ده منيو تجريبي عشان تشوف الشكل. صاحب المطعم يقدر يغيّر الاسم والأصناف والأسعار من «وضع صاحب المطعم»، ويحط صورة لكل صنف.</span></div>
+  <div class="ownerbar">
+    <button class="sbtn solid" onclick="openItem()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> صنف جديد</button>
+    <button class="sbtn" onclick="openCat()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> قسم جديد</button>
+    <button class="sbtn" onclick="openShop()">إعدادات المطعم</button>
+    <button class="sbtn" onclick="exportMenu()">تصدير نسخة</button>
+    <button class="sbtn" onclick="importMenu()">استيراد نسخة</button>
+    <button class="sbtn" onclick="resetMenu()">رجوع للنموذج</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="list"></div>
+  <div class="qrbox">
+    <img id="qr" alt="كود QR للمنيو">
+    <div style="flex:1;min-width:200px">
+      <b>كود QR للمنيو</b>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:13.5px">اطبع الكود وحطه على التربيزة أو على الباب — العميل يفتح المنيو على موبايله وبيطلب على واتساب من غير ما ينزّل حاجة.</p>
+    </div>
+  </div>
+</div>
+<div class="cartbar" id="cartbar"><b id="carttotal">0</b><button class="go" onclick="openCart()">السلة والطلب</button></div>
+{FOOT.replace('{links}', '<a href="https://nexora-egypt-site.vercel.app/">كل شغلي</a><a href="https://dalil-sanaeya.vercel.app/">دليل الصنايعية</a><a href="https://dalil-awraq.vercel.app/">دليل الأوراق الحكومية</a><a href="https://wazaef-bela-shahada.vercel.app/">وظائف من غير شهادة</a><a href="https://wa.me/201286656319">واتساب</a>')}
+
+<div class="sheet-bg" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheetbody"></div></div>
+
+<a class="fab" href="https://wa.me/201286656319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AA%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D9%8A%D9%88%20QR%20%D9%84%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85%20%D9%88%D8%A7%D9%84%D9%83%D8%A7%D9%81%D9%8A%D9%87%D8%A7%D8%AA" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4a9.84 9.84 0 0 0 4.7 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.76 14.02c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.1.08-1.78-.12-.42-.12-.94-.3-1.62-.6-2.86-1.24-4.72-4.12-4.86-4.32-.14-.2-1.16-1.54-1.16-2.94 0-1.4.72-2.08.98-2.36.26-.28.56-.34.76-.34l.54.02c.18 0 .42-.06.64.48.24.58.8 1.98.88 2.12.08.14.12.3.02.5-.1.2-.16.32-.3.5-.14.18-.3.4-.42.54-.14.14-.28.3-.12.58.16.28.72 1.18 1.54 1.9 1.06.94 1.94 1.24 2.22 1.38.28.14.44.12.6-.08.16-.2.7-.82.88-1.1.18-.28.36-.22.62-.12.26.1 1.64.78 1.92.92.28.14.46.22.54.34.08.12.08.7-.16 1.38Z"/></svg></a>
+<script>
+const WA_SVG="<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4a9.84 9.84 0 0 0 4.7 1.2h.01c5.43 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.76 14.02c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.1.08-1.78-.12-.42-.12-.94-.3-1.62-.6-2.86-1.24-4.72-4.12-4.86-4.32-.14-.2-1.16-1.54-1.16-2.94 0-1.4.72-2.08.98-2.36.26-.28.56-.34.76-.34l.54.02c.18 0 .42-.06.64.48.24.58.8 1.98.88 2.12.08.14.12.3.02.5-.1.2-.16.32-.3.5-.14.18-.3.4-.42.54-.14.14-.28.3-.12.58.16.28.72 1.18 1.54 1.9 1.06.94 1.94 1.24 2.22 1.38.28.14.44.12.6-.08.16-.2.7-.82.88-1.1.18-.28.36-.22.62-.12.26.1 1.64.78 1.92.92.28.14.46.22.54.34.08.12.08.7-.16 1.38Z\"/></svg>", SEED={"shop": {"name": "مطعم النموذج", "note": "منيو تجريبي — كل الأصناف والأسعار نماذج للعرض", "wa": "201286656319", "cur": "ج.م"}, "cats": ["مشويات", "مشروبات", "حلويات"], "items": [{"id": 1, "cat": "مشويات", "name": "كباب مشوي", "desc": "لحم بلدي مشوي على الفحم، مع أرز وسلطة", "price": 320, "img": ""}, {"id": 2, "cat": "مشويات", "name": "فراخ مشوية", "desc": "نص فرخة مشوية مع تومية", "price": 180, "img": ""}, {"id": 3, "cat": "مشويات", "name": "كفتة", "desc": "كفتة لحم مع بقدونس وبصل", "price": 250, "img": ""}, {"id": 4, "cat": "مشروبات", "name": "شاي بالنعناع", "desc": "براد شاي", "price": 25, "img": ""}, {"id": 5, "cat": "مشروبات", "name": "عصير مانجو", "desc": "كوباية مانجو طازة", "price": 45, "img": ""}, {"id": 6, "cat": "حلويات", "name": "أم علي", "desc": "طبق فردي", "price": 60, "img": ""}]};
+const KEY='qr_menu_v1';
+let M = load(), cart = JSON.parse(localStorage.getItem('qr_cart')||'{}'), cat='الكل', edit=false;
+function load(){ try{ const s=localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){} return JSON.parse(JSON.stringify(SEED)); }
+function save(){ localStorage.setItem(KEY, JSON.stringify(M)); }
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function money(n){ return Number(n||0).toLocaleString('en-US')+' '+M.shop.cur; }
+function toggleEdit(){ edit=!edit; document.body.classList.toggle('edit',edit); document.getElementById('editbtn').textContent = edit?'خروج من وضع الإدارة':'وضع صاحب المطعم'; }
+function chips(){
+  const cs=['الكل'].concat(M.cats);
+  document.getElementById('chips').innerHTML=cs.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="setCat('${c.replace(/'/g,"\\'")}')">${esc(c)}</button>`).join('');
+}
+function setCat(c){cat=c;chips();render()}
+function render(){
+  document.getElementById('shopname').textContent=M.shop.name;
+  document.getElementById('topname').textContent=M.shop.name;
+  document.getElementById('shopnote').textContent=M.shop.note||'';
+  const rows=M.items.filter(i=>cat==='الكل'||i.cat===cat);
+  document.getElementById('list').innerHTML = rows.length? rows.map(i=>{
+    const q=cart[i.id]||0;
+    return `<div class="card">
+      <div class="item">
+        <div class="thumb">${i.img?`<img src="${esc(i.img)}" alt="">`:esc(i.name.slice(0,1))}</div>
+        <div class="body"><h3>${esc(i.name)}</h3><p>${esc(i.desc||'')}</p>
+          <div class="acts" style="margin-top:8px">
+            <span class="pr">${money(i.price)}</span>
+            ${q? `<span class="qty"><button onclick="add(${i.id},-1)">−</button><b>${q}</b><button onclick="add(${i.id},1)">+</button></span>`
+                : `<button class="sbtn" onclick="add(${i.id},1)">${'+'} أضف</button>`}
+            <button class="sbtn edit-only" onclick="openItem(${i.id})">تعديل</button>
+          </div>
+        </div>
+      </div>
+    </div>`}).join('') : '<div class="empty">مفيش أصناف في القسم ده لسه.</div>';
+  updateCart();
+}
+function add(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; localStorage.setItem('qr_cart',JSON.stringify(cart)); render(); }
+function updateCart(){
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  const total=Object.entries(cart).reduce((s,[id,q])=>{const it=M.items.find(x=>x.id==id); return s+(it?it.price*q:0)},0);
+  const bar=document.getElementById('cartbar');
+  bar.classList.toggle('on', n>0 && !edit);
+  document.getElementById('carttotal').textContent = n? `${n} صنف · ${money(total)}` : '';
+  const qr=document.getElementById('qr');
+  const u=location.href.split('#')[0];
+  qr.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(u);
+}
+function openSheet(html){ document.getElementById('sheetbody').innerHTML=html; document.getElementById('sheet').classList.add('on'); }
+function closeSheet(){ document.getElementById('sheet').classList.remove('on'); }
+function openCart(){
+  const lines=Object.entries(cart).map(([id,q])=>{const it=M.items.find(x=>x.id==id); return it?{it,q}:null}).filter(Boolean);
+  if(!lines.length) return;
+  const total=lines.reduce((s,l)=>s+l.it.price*l.q,0);
+  const msg=`السلام عليكم، عايز أطلب من ${M.shop.name}:\n`+lines.map(l=>`• ${l.it.name} × ${l.q} = ${l.it.price*l.q} ${M.shop.cur}`).join('\n')+`\nالإجمالي: ${total} ${M.shop.cur}`;
+  const link='https://wa.me/'+(M.shop.wa||'201286656319')+'?text='+encodeURIComponent(msg);
+  openSheet(`<h2>طلبك</h2>${lines.map(l=>`<div class="cartline"><span>${esc(l.it.name)} × ${l.q}</span><b>${money(l.it.price*l.q)}</b></div>`).join('')}
+    <div class="cartline" style="border:0;margin-top:6px"><span><b>الإجمالي</b></span><b>${money(total)}</b></div>
+    <div class="acts"><a class="wa-btn" href="${link}" target="_blank" rel="noopener">${WA_SVG} ابعت الطلب على واتساب</a><button class="sbtn" onclick="closeSheet()">رجوع</button></div>
+    <p style="color:var(--muted);font-size:13px;margin:10px 0 0">الطلب بيتبعت على واتساب المطعم برسالة جاهزة، ومفيش دفع أونلاين.</p>`);
+}
+function openItem(id){
+  const it=id? M.items.find(x=>x.id==id) : {id:Date.now(),cat:M.cats[0]||'',name:'',desc:'',price:'',img:''};
+  openSheet(`<h2>${id?'تعديل صنف':'صنف جديد'}</h2>
+    <div class="field"><label>اسم الصنف</label><input class="inp" id="i_name" value="${esc(it.name)}"></div>
+    <div class="row2">
+      <div class="field"><label>القسم</label><select id="i_cat">${M.cats.map(c=>`<option ${c===it.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+      <div class="field"><label>السعر</label><input class="inp" id="i_price" inputmode="decimal" value="${it.price}"></div>
+    </div>
+    <div class="field"><label>وصف قصير</label><input class="inp" id="i_desc" value="${esc(it.desc||'')}"></div>
+    <div class="field"><label>صورة (لينك صورة، اختياري)</label><input class="inp" id="i_img" value="${esc(it.img||'')}" placeholder="https://..."></div>
+    <div class="acts"><button class="wa-btn" onclick="saveItem(${id||0})">حفظ</button>
+      ${id?`<button class="sbtn" style="color:#B3261E" onclick="delItem(${id})">حذف</button>`:''}
+      <button class="sbtn" onclick="closeSheet()">إلغاء</button></div>`);
+}
+function saveItem(id){
+  const name=document.getElementById('i_name').value.trim();
+  const price=Number(document.getElementById('i_price').value||0);
+  if(!name||!price){ alert('اكتب اسم الصنف والسعر'); return; }
+  const data={cat:document.getElementById('i_cat').value,name,price,desc:document.getElementById('i_desc').value.trim(),img:document.getElementById('i_img').value.trim()};
+  if(id){ Object.assign(M.items.find(x=>x.id===id), data); } else { M.items.push(Object.assign({id:Date.now()}, data)); }
+  save(); closeSheet(); render();
+}
+function delItem(id){ if(!confirm('تحذف الصنف؟')) return; M.items=M.items.filter(x=>x.id!==id); save(); closeSheet(); render(); }
+function openCat(){
+  openSheet(`<h2>قسم جديد</h2><div class="field"><label>اسم القسم</label><input class="inp" id="c_name" placeholder="مثال: مشويات"></div>
+    <div class="acts"><button class="wa-btn" onclick="saveCat()">حفظ</button><button class="sbtn" onclick="closeSheet()">إلغاء</button></div>`);
+}
+function saveCat(){
+  const n=document.getElementById('c_name').value.trim(); if(!n) return;
+  if(!M.cats.includes(n)) M.cats.push(n); save(); closeSheet(); render();
+}
+function openShop(){
+  openSheet(`<h2>إعدادات المطعم</h2>
+    <div class="field"><label>اسم المطعم</label><input class="inp" id="s_name" value="${esc(M.shop.name)}"></div>
+    <div class="field"><label>جملة تحت الاسم</label><input class="inp" id="s_note" value="${esc(M.shop.note||'')}"></div>
+    <div class="row2">
+      <div class="field"><label>رقم واتساب (بكود الدولة)</label><input class="inp" id="s_wa" value="${esc(M.shop.wa||'')}" placeholder="2010..."></div>
+      <div class="field"><label>العملة</label><input class="inp" id="s_cur" value="${esc(M.shop.cur||'ج.م')}"></div>
+    </div>
+    <div class="acts"><button class="wa-btn" onclick="saveShop()">حفظ</button><button class="sbtn" onclick="closeSheet()">إلغاء</button></div>
+    <p style="color:var(--muted);font-size:13px;margin:10px 0 0">البيانات بتتحفظ على جهازك انت. خد «تصدير نسخة» كملف واحتفظ بيه.</p>`);
+}
+function saveShop(){
+  M.shop.name=document.getElementById('s_name').value.trim()||M.shop.name;
+  M.shop.note=document.getElementById('s_note').value.trim();
+  M.shop.wa=document.getElementById('s_wa').value.replace(/\D/g,'');
+  M.shop.cur=document.getElementById('s_cur').value.trim()||'ج.م';
+  save(); closeSheet(); render();
+}
+function exportMenu(){
+  const blob=new Blob([JSON.stringify(M,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='menu-backup.json'; a.click();
+}
+function importMenu(){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.json';
+  inp.onchange=()=>{ const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(d.shop&&d.items){ M=d; save(); render(); alert('تم استيراد المنيو'); } }catch(e){ alert('الملف مش مظبوط'); } }; r.readAsText(f); };
+  inp.click();
+}
+function resetMenu(){ if(!confirm('هترجع للمنيو النموذجي وتضيع تعديلاتك. متأكد؟')) return; localStorage.removeItem(KEY); M=JSON.parse(JSON.stringify(SEED)); save(); render(); }
+chips(); render();
+</script>
+</body></html>
