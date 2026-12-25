@@ -1,6 +1,6 @@
 /* NEXORA كلمة — service worker
    بيخزّن كل ملفات اللعبة على الجهاز أول مرة، وبعد كده اللعبة بتفتح وتلعب من غير نت خالص. */
-var CACHE = 'nexora-kalima-v1';
+var CACHE = 'nexora-kalima-v2';
 var ASSETS = [
   './',
   './index.html',

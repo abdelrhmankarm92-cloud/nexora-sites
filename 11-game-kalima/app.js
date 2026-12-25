@@ -204,6 +204,9 @@
   }
 
   function finish(won) {
+    if (msgTimer) { clearTimeout(msgTimer); }
+    msgEl.className = 'msg';
+    msgEl.textContent = '';
     state.done = true;
     state.won = won;
     save();
@@ -254,10 +257,13 @@
     panelEl.innerHTML = html;
     panelEl.hidden = false;
     kbEl.hidden = true;
-    bannerEl.hidden = true;
     document.body.classList.add('game-done');
     document.getElementById('shareBtn').addEventListener('click', share);
     startCountdown();
+    maybeShowInstall();
+    if (panelEl.scrollIntoView) {
+      setTimeout(function () { panelEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 220);
+    }
   }
 
   function share() {
@@ -366,7 +372,7 @@
       '<div><span class="mini absent">ص</span><p>الحرف مش في الكلمة خالص</p></div>' +
       '</div>' +
       '<p class="note">اكتب براحتك: أ و إ و آ بتتحسب ا، و ة بتتحسب ه، و ى بتتحسب ي. يعني الإجابة الصح مش هتترفض بسبب رسم الحرف.</p>' +
-      '<p class="note">اللعبة بتشتغل من غير نت بعد أول فتح، وبتقدر تثبّتها على شاشتك من زرار التثبيت.</p>' +
+      '<p class="note">اللعبة بتشتغل من غير نت بعد أول فتح، وفيه سطر تثبيت صغير تحت اللوحة يخليك تحطها على شاشتك.</p>' +
       '<button type="button" class="btn primary" id="modalPlay">يلا نلعب</button>';
     modalEl.hidden = false;
     var play = document.getElementById('modalPlay');
@@ -379,36 +385,40 @@
   }
 
   /* ---------- التثبيت والأوفلاين ---------- */
+  var isStandalone = false;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
   function showBanner(text, withButton) {
     bannerText.textContent = text;
     bannerBtn.hidden = !withButton;
     bannerEl.hidden = false;
   }
 
+  function hideBanner() { bannerEl.hidden = true; }
+
+  // سطر التثبيت بيظهر بعد أول جولة بتخلص، مش أول ما الصفحة تفتح
+  function maybeShowInstall() {
+    if (isStandalone) { return; }
+    if (!stats.played) { return; }
+    if (deferredPrompt) { showBanner('عايز تلعب من غير نت؟ ثبّتها على شاشتك', true); return; }
+    if (isIOS) { showBanner('على الآيفون: زرار المشاركة ← إضافة إلى الشاشة الرئيسية', false); }
+  }
+
   function setupInstall() {
-    var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    if (standalone) { return; }
+    isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) { return; }
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      showBanner('ثبّت اللعبة على شاشتك وتلعب من غير نت', true);
+      maybeShowInstall();
     });
-    function hideBanner() { bannerEl.hidden = true; }
     bannerBtn.addEventListener('click', function () {
       if (!deferredPrompt) { hideBanner(); return; }
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then(function () { deferredPrompt = null; hideBanner(); });
     });
     bannerNo.addEventListener('click', hideBanner);
-    window.addEventListener('appinstalled', hideBanner);
-
-    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    if (isIOS) {
-      setTimeout(function () {
-        if (!bannerEl.hidden) { return; }
-        showBanner('تثبيت على الآيفون: زرار المشاركة ⬆️ ← إضافة إلى الشاشة الرئيسية', false);
-      }, 2500);
-    }
+    window.addEventListener('appinstalled', function () { isStandalone = true; hideBanner(); });
   }
 
   function setupNetwork() {
@@ -448,6 +458,7 @@
   loadDay();
   setupInstall();
   setupNetwork();
+  if (stats.played) { maybeShowInstall(); }
   registerSW();
   setInterval(checkNewDay, 30000);
   if (!read(SEEN_KEY, false)) { howToPlay(); }
