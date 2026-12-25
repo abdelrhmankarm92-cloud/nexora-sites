@@ -22,6 +22,7 @@
 | 09-app-wazaef.html | https://wazaef-bela-shahada.vercel.app/ |
 | 10-app-asear.html | https://asear-el-sooq.vercel.app/ |
 | 11-game-kalima/ (فولدر كامل) | https://nexora-kalima.vercel.app/ |
+| 12-app-islamic/ (فولدر كامل) | https://nexora-mawaqit.vercel.app/ |
 
 ## ملاحظات
 
