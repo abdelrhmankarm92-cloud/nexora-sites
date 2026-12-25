@@ -79,6 +79,7 @@ footer a:hover{color:var(--accent)}
 .cartbar.on{display:flex}
 .cartbar b{font-size:15px}
 .fab{display:none}
+@media(max-width:699px){footer{padding-bottom:88px}}
 .cartbar .go{background:var(--accent);color:#170A02;font-weight:700;border:0;border-radius:10px;padding:9px 16px;font-family:inherit;font-size:14.5px;cursor:pointer}
 .item{display:flex;gap:12px;align-items:flex-start}
 .thumb{width:64px;height:64px;border-radius:12px;background:var(--cream2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;color:#B4570B;font-size:20px;flex:none;overflow:hidden}
@@ -127,7 +128,10 @@ body.edit .edit-only{display:inline-flex}
   </div>
 </div>
 <div class="cartbar" id="cartbar"><b id="carttotal">0</b><button class="go" onclick="openCart()">السلة والطلب</button></div>
-{FOOT.replace('{links}', '<a href="https://nexora-egypt-site.vercel.app/">كل شغلي</a><a href="https://dalil-sanaeya.vercel.app/">دليل الصنايعية</a><a href="https://dalil-awraq.vercel.app/">دليل الأوراق الحكومية</a><a href="https://wazaef-bela-shahada.vercel.app/">وظائف من غير شهادة</a><a href="https://wa.me/201286656319">واتساب</a>')}
+<footer><div class="wrap">
+  <div><b>NEXORA Egypt</b> — عبدالرحمن كرم، البحيرة والإسكندرية</div>
+  <div class="links"><a href="https://nexora-egypt-site.vercel.app/">كل شغلي</a><a href="https://dalil-sanaeya.vercel.app/">دليل الصنايعية</a><a href="https://dalil-awraq.vercel.app/">دليل الأوراق الحكومية</a><a href="https://wazaef-bela-shahada.vercel.app/">وظائف من غير شهادة</a><a href="https://wa.me/201286656319">واتساب</a></div>
+</div></footer>
 
 <div class="sheet-bg" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheetbody"></div></div>
 
