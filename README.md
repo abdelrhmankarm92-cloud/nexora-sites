@@ -21,9 +21,11 @@
 | 08-app-menyu-qr.html | https://menyu-qr.vercel.app/ |
 | 09-app-wazaef.html | https://wazaef-bela-shahada.vercel.app/ |
 | 10-app-asear.html | https://asear-el-sooq.vercel.app/ |
+| 11-game-kalima/ (فولدر كامل) | https://nexora-kalima.vercel.app/ |
 
 ## ملاحظات
 
 - كل تطبيق بيحفظ بياناته في متصفح الزائر (localStorage)، وبيبعث نسخة على واتساب 01286656319 عشان تتراجع وتتنشر.
 - دليل الأوراق الحكومية: الرسوم والمدد تقريبية وبتتغير، لازم تتأكد من المكتب.
 - أي تعديل: عدّل الملف، سمّيه `index.html`، وارفعه على مشروع فيرسل بتاعه.
+- `11-game-kalima/` مختلف: تطبيق PWA بملفات متعددة (HTML + JS + service worker + أيقونات)، والتفاصيل في README جواه.

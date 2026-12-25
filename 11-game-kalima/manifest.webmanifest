@@ -1,0 +1,18 @@
+{
+  "name": "NEXORA كلمة — لعبة الكلمة اليومية",
+  "short_name": "كلمة",
+  "description": "كلمة عربية واحدة كل يوم: 5 حروف و6 محاولات. نفس الكلمة لكل الناس، وبتشتغل من غير نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7F0",
+  "theme_color": "#FBF7F0",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
